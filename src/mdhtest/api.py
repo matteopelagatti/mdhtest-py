@@ -127,7 +127,7 @@ def mdh_regressors(y, lags=None, design: str = "additive", k: int = 3, q: int | 
     >>> r = mdh_regressors(np.random.default_rng(1).standard_normal(200), lags=[1, 2],
     ...                    design="tensor")
     >>> r["X"].shape
-    (198, 28)
+    (198, 22)
     >>> r["colnames"][:3]
     ['(Intercept)', 'L1.b1', 'L1.b2']
     """
