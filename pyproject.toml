@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mdhtest"
+version = "0.1.0"
+description = "Tests of the martingale difference hypothesis: rank/spline regression tests and five competitors"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Matteo Pelagatti", email = "matteo.pelagatti@unimib.it" }]
+maintainers = [{ name = "Matteo Pelagatti", email = "matteo.pelagatti@unimib.it" }]
+keywords = [
+    "martingale difference hypothesis",
+    "time series",
+    "nonlinearity test",
+    "wild bootstrap",
+    "econometrics",
+    "B-splines",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Mathematics",
+    "Topic :: Office/Business :: Financial",
+]
+dependencies = ["numpy>=1.23", "scipy>=1.10"]
+
+[project.optional-dependencies]
+pandas = ["pandas>=1.5"]
+dev = ["pytest", "pytest-cov", "ruff", "build", "twine"]
+
+[project.urls]
+Homepage = "https://github.com/matteopelagatti/mdhtest-py"
+Source = "https://github.com/matteopelagatti/mdhtest-py"
+Issues = "https://github.com/matteopelagatti/mdhtest-py/issues"
+"R package" = "https://github.com/matteopelagatti/mdhtest"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mdhtest"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/mdhtest",
+    "tests",
+    "scripts",
+    "examples",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+exclude = ["dev", ".github", ".vscode"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["dev"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+ignore = ["E741"]   # l, I, O are used as in the paper's notation
+
+[tool.pytest.ini_options]
+addopts = "-m 'not slow'"
+testpaths = ["tests"]
+markers = [
+    "slow: long-running size checks (run with: pytest -m slow)",
+]
+filterwarnings = ["error::RuntimeWarning"]

@@ -1,4 +1,4 @@
-# mdhtest-py
-`mdhtest`: A Python package for testing the martingale difference hypothesis
+# mdhtest
 
-This Python package parallels the R package `mdhtest` and implements a new test I developed and some competitors found in the related literature.
+Tests of the martingale difference hypothesis for Python: the Python twin of the R package
+[mdhtest](https://github.com/matteopelagatti/mdhtest). Work in progress.
